@@ -93,23 +93,75 @@ header[data-testid="stHeader"] {
   font-weight: 600 !important;
   letter-spacing: .02em !important;
 }
-[data-testid="stSidebar"] [data-testid="stSelectbox"] > div > div {
-  background: rgba(255,255,255,.07) !important;
-  border: 1px solid rgba(255,255,255,.16) !important;
+[data-testid="stSidebar"] [data-testid="stSelectbox"] > div > div,
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+  background: rgba(255,255,255,.08) !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
   border-radius: 10px !important;
-  color: white !important;
+  color: #ffffff !important;
+}
+[data-testid="stSidebar"] [data-baseweb="select"] svg {
+  fill: #e2e8f0 !important;
+  color: #e2e8f0 !important;
+}
+[data-testid="stSidebar"] [data-testid="stNumberInputContainer"],
+[data-testid="stSidebar"] [data-baseweb="input"],
+[data-testid="stSidebar"] [data-baseweb="base-input"] {
+  background: rgba(255,255,255,.08) !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+}
+[data-testid="stSidebar"] [data-testid="stNumberInputContainer"] [data-baseweb="base-input"] {
+  border: none !important;
+  background: transparent !important;
 }
 [data-testid="stSidebar"] input {
-  background: rgba(255,255,255,.07) !important;
-  border: 1px solid rgba(255,255,255,.16) !important;
-  border-radius: 10px !important;
-  color: white !important;
+  background: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+[data-testid="stSidebar"] input::placeholder {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  opacity: 1 !important;
+}
+[data-testid="stSidebar"] [data-testid="stNumberInput"] button {
+  background: rgba(255,255,255,.08) !important;
+  color: #f1f5f9 !important;
+  border-left: 1px solid rgba(255,255,255,.16) !important;
+}
+[data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover {
+  background: rgba(255,255,255,.18) !important;
+}
+[data-testid="stSidebar"] [data-testid="stNumberInput"] button svg {
+  fill: #f1f5f9 !important;
+}
+
+/* ── Sidebar Sliders: Always Show Min, Max, and Current Values ── */
+[data-testid="stSidebar"] [data-testid="stSliderTickBarMin"],
+[data-testid="stSidebar"] [data-testid="stSliderTickBarMax"],
+[data-testid="stSidebar"] [data-testid="stTickBarMin"],
+[data-testid="stSidebar"] [data-testid="stTickBarMax"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #cbd5e1 !important;
+}
+[data-testid="stSidebar"] [data-testid="stSliderThumbValue"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #93c5fd !important;
+  font-weight: 700 !important;
 }
 
 /* Primary Predict Button in Sidebar */
-[data-testid="stSidebar"] [data-testid="baseButton-primary"] {
+[data-testid="stSidebar"] [data-testid="baseButton-primary"],
+[data-testid="stSidebar"] [data-testid="stBaseButton-primary"],
+[data-testid="stSidebar"] button[kind="primary"] {
   background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
-  color: white !important;
+  color: #ffffff !important;
   border: none !important;
   border-radius: 12px !important;
   font-weight: 700 !important;
@@ -118,20 +170,30 @@ header[data-testid="stHeader"] {
   box-shadow: 0 4px 16px rgba(37,99,235,.4) !important;
   transition: all .25s ease !important;
 }
-[data-testid="stSidebar"] [data-testid="baseButton-primary"]:hover {
+[data-testid="stSidebar"] [data-testid="baseButton-primary"]:hover,
+[data-testid="stSidebar"] [data-testid="stBaseButton-primary"]:hover,
+[data-testid="stSidebar"] button[kind="primary"]:hover {
   background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
   box-shadow: 0 6px 22px rgba(37,99,235,.6) !important;
   transform: translateY(-2px) !important;
 }
 
 /* Secondary Action Buttons */
-[data-testid="stSidebar"] [data-testid="baseButton-secondary"] {
-  background: rgba(255,255,255,.08) !important;
-  border: 1px solid rgba(255,255,255,.2) !important;
-  color: #bfdbfe !important;
-  border-radius: 8px !important;
-  font-size: 12px !important;
+[data-testid="stSidebar"] [data-testid="baseButton-secondary"],
+[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"],
+[data-testid="stSidebar"] button[kind="secondary"] {
+  background: rgba(255,255,255,.10) !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+  color: #f1f5f9 !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
   font-weight: 600 !important;
+}
+[data-testid="stSidebar"] [data-testid="baseButton-secondary"]:hover,
+[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover,
+[data-testid="stSidebar"] button[kind="secondary"]:hover {
+  background: rgba(255,255,255,.18) !important;
+  border-color: rgba(255,255,255,.4) !important;
 }
 
 /* ── Main Content Dark Text Enforcement ── */
@@ -241,67 +303,51 @@ div[data-testid="metric-container"] [data-testid="stMetricValue"] * {
   font-weight: 800 !important;
 }
 
-/* ── Floating FAB Button (Bottom-Right) ── */
-div[class*="st-key-floating_fab_box"] {
-  position: fixed !important;
-  bottom: 24px !important;
-  right: 24px !important;
-  z-index: 999999 !important;
-}
-div[class*="st-key-floating_fab_box"] button {
-  background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 100%) !important;
-  color: white !important;
-  border-radius: 99px !important;
-  padding: 10px 22px !important;
-  font-weight: 700 !important;
-  font-size: 14px !important;
-  border: 2px solid rgba(255, 255, 255, 0.4) !important;
-  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.45) !important;
-  transition: all 0.25s ease !important;
-}
-div[class*="st-key-floating_fab_box"] button:hover {
-  transform: translateY(-2px) scale(1.03) !important;
-  box-shadow: 0 12px 30px rgba(29, 78, 216, 0.6) !important;
-}
-
-/* ── Floating Chat Popup Card ── */
-div[class*="st-key-floating_chat_popup"] {
-  position: fixed !important;
-  bottom: 82px !important;
-  right: 24px !important;
-  width: 400px !important;
-  max-width: calc(100vw - 32px) !important;
-  height: 540px !important;
+/* ── Bottom AI Loan Assistant Card (Black Text on White Background) ── */
+div[class*="st-key-bottom_chat_card"] {
   background: #ffffff !important;
-  border-radius: 18px !important;
-  box-shadow: 0 16px 45px rgba(15, 23, 42, 0.3) !important;
   border: 1px solid #cbd5e1 !important;
-  z-index: 999998 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  padding: 14px !important;
-  overflow: hidden !important;
-  animation: slideUp 0.25s ease-out !important;
+  border-radius: 16px !important;
+  padding: 20px 24px !important;
+  margin-top: 24px !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
 }
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+div[class*="st-key-bottom_chat_card"] *,
+div[class*="st-key-bottom_chat_card"] p,
+div[class*="st-key-bottom_chat_card"] span,
+div[class*="st-key-bottom_chat_card"] li,
+div[class*="st-key-bottom_chat_card"] div {
+  color: #0f172a !important;
 }
-
-div[class*="st-key-floating_chat_popup"] [data-testid="stChatMessage"] {
-  padding: 8px 12px !important;
+div[class*="st-key-bottom_chat_card"] [data-testid="stChatMessage"] {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
   border-radius: 12px !important;
-  margin-bottom: 6px !important;
+  padding: 10px 14px !important;
+  margin-bottom: 8px !important;
 }
-div[class*="st-key-floating_chat_popup"] [data-testid="stChatMessage"] p {
-  font-size: 13px !important;
-  line-height: 1.4 !important;
-  margin-bottom: 0 !important;
-}
-div[class*="st-key-floating_chat_popup"] button {
-  font-size: 11px !important;
-  padding: 4px 8px !important;
+div[class*="st-key-bottom_chat_card"] button {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
   border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+div[class*="st-key-bottom_chat_card"] button:hover {
+  background: #e2e8f0 !important;
+  border-color: #94a3b8 !important;
+}
+div[class*="st-key-bottom_chat_card"] input {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+}
+div[class*="st-key-bottom_chat_card"] input::placeholder {
+  color: #64748b !important;
+  -webkit-text-fill-color: #64748b !important;
 }
 
 /* Hide Streamlit elements in sidebar header */
@@ -712,16 +758,71 @@ if "chat_history" not in st.session_state:
 if "chat_open" not in st.session_state:
     st.session_state.chat_open = False
 
+if "has_predicted" not in st.session_state:
+    st.session_state.has_predicted = False
+
+def render_chatbot(ctx):
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+    with st.container(key="bottom_chat_card"):
+        st.markdown("""
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:24px">🤖</span>
+            <div>
+              <div style="font-weight:800;font-size:16px;color:#0f172a;line-height:1.2;">AI Loan Assistant</div>
+              <div style="font-size:12px;color:#475569;font-weight:500;">Ask about CIBIL, FOIR, bank rules (SBI, BOB, IOB, PNB, HDFC), or your profile</div>
+            </div>
+          </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        q1, q2, q3, q4 = st.columns(4)
+        if q1.button("What is FOIR?", key="q_foir_btn", use_container_width=True):
+            st.session_state.chat_history.append({"role": "user", "content": "What is FOIR?"})
+            st.session_state.chat_history.append({"role": "assistant", "content": get_context_chat_response("What is FOIR?", ctx)})
+            st.rerun()
+        if q2.button("SBI & Bank Rules", key="q_sbi_btn", use_container_width=True):
+            st.session_state.chat_history.append({"role": "user", "content": "What are SBI requirements?"})
+            st.session_state.chat_history.append({"role": "assistant", "content": get_context_chat_response("What are SBI requirements?", ctx)})
+            st.rerun()
+        if q3.button("My Chances", key="q_chances_btn", use_container_width=True):
+            st.session_state.chat_history.append({"role": "user", "content": "What are my chances?"})
+            st.session_state.chat_history.append({"role": "assistant", "content": get_context_chat_response("What are my chances?", ctx)})
+            st.rerun()
+        if q4.button("Documents Needed", key="q_docs_btn", use_container_width=True):
+            st.session_state.chat_history.append({"role": "user", "content": "What documents are required?"})
+            st.session_state.chat_history.append({"role": "assistant", "content": get_context_chat_response("What documents are required?", ctx)})
+            st.rerun()
+
+        chat_box = st.container(height=260)
+        with chat_box:
+            for msg in st.session_state.chat_history:
+                with st.chat_message(msg["role"], avatar="🤖" if msg["role"]=="assistant" else "👤"):
+                    st.markdown(msg["content"])
+
+        with st.form("bottom_chat_form", clear_on_submit=True):
+            f_col1, f_col2, f_col3 = st.columns([6, 1, 1.3])
+            user_msg = f_col1.text_input("Ask question", placeholder="Ask about FOIR, CIBIL, SBI/HDFC rules, or your profile...", label_visibility="collapsed")
+            f_submit = f_col2.form_submit_button("Send ➤", use_container_width=True)
+            f_clear  = f_col3.form_submit_button("🗑️ Clear", use_container_width=True)
+            if f_clear:
+                st.session_state.chat_history = [{"role": "assistant", "content": "Chat history reset! How can I assist you with your loan application?"}]
+                st.rerun()
+            if f_submit and user_msg:
+                st.session_state.chat_history.append({"role": "user", "content": user_msg})
+                st.session_state.chat_history.append({"role": "assistant", "content": get_context_chat_response(user_msg, ctx)})
+                st.rerun()
+
 # ============================================================
 # TOP HEADER BAR
 # ============================================================
 st.markdown("""
 <div class="hero-header-banner" style="
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   border-radius: 18px;
   padding: 24px 32px;
   margin-bottom: 24px;
-  box-shadow: 0 8px 30px rgba(15,23,42,.18);
+  box-shadow: 0 8px 30px rgba(15,23,42,.22);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -730,10 +831,10 @@ st.markdown("""
   <div>
     <div style="display:flex;align-items:center;gap:12px">
       <span style="font-size:32px">🏦</span>
-      <h1 class="hero-title" style="color:#ffffff !important;margin:0;font-size:1.9rem;font-weight:800;
+      <div class="hero-title" role="heading" aria-level="1" style="color:#ffffff !important;margin:0;font-size:1.9rem;font-weight:800;
                  letter-spacing:-0.02em;font-family:'Plus Jakarta Sans',sans-serif;text-shadow:0 2px 8px rgba(0,0,0,0.3);">
         LoanCheck India — AI Loan Approval & Multi-Bank Engine
-      </h1>
+      </div>
     </div>
   </div>
 </div>
@@ -751,25 +852,48 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
     st.markdown('<p style="color:#38bdf8;font-size:11px;font-weight:700;letter-spacing:.06em;margin:10px 0 2px 0;">PERSONAL & CREDENTIALS</p>', unsafe_allow_html=True)
-    person_age     = st.slider("Age", 18, 70, 30)
-    gender         = st.selectbox("Gender", ["Male", "Female"])
-    education      = st.selectbox("Education Level", ["Bachelor", "Master", "High School", "Associate", "Doctorate"])
-    emp_exp        = st.slider("Work Experience (years)", 0, 40, 3)
+    person_age     = st.number_input("Age (18 – 70 yrs)", min_value=18, max_value=70, value=None, step=1, format="%d", placeholder="Enter age (e.g. 30)")
+    gender         = st.selectbox("Gender", ["Male", "Female"], index=None, placeholder="Select gender")
+    education      = st.selectbox("Education Level", ["Bachelor", "Master", "High School", "Associate", "Doctorate"], index=None, placeholder="Select education")
+    emp_exp        = st.number_input("Work Experience (0 – 40 yrs)", min_value=0, max_value=40, value=None, step=1, format="%d", placeholder="Enter years (e.g. 3)")
     home_ownership = st.selectbox("Home Ownership", ["RENT", "MORTGAGE", "OWN", "OTHER"],
+                                   index=None, placeholder="Select home ownership",
                                    format_func=lambda x: {"RENT":"🏠 Renting","MORTGAGE":"🏦 Mortgage","OWN":"✅ Own Home","OTHER":"🔄 Other"}[x])
-    cred_hist      = st.slider("Credit History Length (years)", 0, 30, 5)
-    had_default    = st.selectbox("Previous Loan Default Record", ["No", "Yes (Active Default)", "Settled"])
+    cred_hist      = st.number_input("Credit History Length (0 – 30 yrs)", min_value=0, max_value=30, value=None, step=1, format="%d", placeholder="Enter years (e.g. 5)")
+    had_default    = st.selectbox("Previous Loan Default Record", ["No", "Yes (Active Default)", "Settled"], index=None, placeholder="Select default record")
 
     st.markdown('<p style="color:#38bdf8;font-size:11px;font-weight:700;letter-spacing:.06em;margin:14px 0 2px 0;">FINANCIAL & LOAN DETAILS (₹)</p>', unsafe_allow_html=True)
-    income_inr    = st.number_input("Annual Income (₹)", min_value=100000, max_value=50000000, value=600000, step=50000, format="%d")
-    loan_inr      = st.number_input("Loan Amount (₹)", min_value=50000, max_value=10000000, value=500000, step=50000, format="%d")
-    int_rate      = st.slider("Interest Rate (% p.a.)", 5.0, 25.0, 11.5, step=0.1)
-    tenure_months = st.slider("Tenure (months)", 6, 84, 36, step=6)
-    loan_intent   = st.selectbox("Loan Purpose", ["Personal", "Education", "Medical", "Business / Venture", "Home Improvement", "Debt Consolidation"])
-    credit_score  = st.slider("Credit Score (CIBIL)", 300, 850, 700)
+    income_inr    = st.number_input("Annual Income (₹)", min_value=100000, max_value=50000000, value=None, step=50000, format="%d", placeholder="Enter annual income (e.g. 600000)")
+    loan_inr      = st.number_input("Loan Amount (₹)", min_value=50000, max_value=10000000, value=None, step=50000, format="%d", placeholder="Enter loan amount (e.g. 500000)")
+    int_rate      = st.number_input("Interest Rate (5.0% – 25.0% p.a.)", min_value=5.0, max_value=25.0, value=None, step=0.1, format="%.1f", placeholder="Enter rate (e.g. 11.5)")
+    tenure_months = st.number_input("Tenure (6 – 84 months)", min_value=6, max_value=84, value=None, step=6, format="%d", placeholder="Enter months (e.g. 36)")
+    loan_intent   = st.selectbox("Loan Purpose", ["Personal", "Education", "Medical", "Business / Venture", "Home Improvement", "Debt Consolidation"], index=None, placeholder="Select loan purpose")
+    credit_score  = st.number_input("Credit Score / CIBIL (300 – 850)", min_value=300, max_value=850, value=None, step=1, format="%d", placeholder="Enter CIBIL (e.g. 700)")
 
     st.markdown("---")
     predict_btn = st.button("🔍 Run Instant Loan Prediction", use_container_width=True, type="primary")
+
+all_fields = [
+    person_age, gender, education, emp_exp, home_ownership, cred_hist, had_default,
+    income_inr, loan_inr, int_rate, tenure_months, loan_intent, credit_score
+]
+filled_count = sum(1 for v in all_fields if v is not None)
+all_filled = (filled_count == len(all_fields))
+
+if predict_btn:
+    if not all_filled:
+        st.sidebar.warning(f"⚠️ Please fill in all {len(all_fields)} fields ({filled_count}/{len(all_fields)} completed).")
+        st.session_state.has_predicted = False
+    else:
+        st.session_state.has_predicted = True
+
+if not all_filled or not st.session_state.has_predicted:
+    if not all_filled:
+        st.info(f"👈 Please enter all **{len(all_fields)} Applicant Profile** fields in the sidebar ({filled_count}/{len(all_fields)} completed) and click **Run Instant Loan Prediction**.")
+    else:
+        st.success("✅ All fields are filled! Click **🔍 Run Instant Loan Prediction** in the sidebar to view your eligibility & multi-bank scorecard.")
+    render_chatbot({"calculated": False})
+    st.stop()
 
 # ============================================================
 # COMPUTE LIVE FINANCIAL METRICS
@@ -1072,89 +1196,6 @@ with tab4:
         st.pyplot(fig)
 
 # ============================================================
-# FLOATING CHATBOT WIDGET (BOTTOM-RIGHT FIXED POPUP)
+# AI LOAN ASSISTANT (BOTTOM OF PAGE)
 # ============================================================
-
-with st.sidebar:
-    st.markdown("---")
-    st.markdown('<p style="color:#38bdf8;font-size:12px;font-weight:700;letter-spacing:.06em;">💬 AI LOAN CHATBOT</p>', unsafe_allow_html=True)
-    sidebar_label = "✖ Close Chat Popup" if st.session_state.chat_open else "💬 Open AI Loan Assistant"
-    if st.button(sidebar_label, use_container_width=True, key="sidebar_chat_btn"):
-        st.session_state.chat_open = not st.session_state.chat_open
-        st.rerun()
-
-# Floating FAB button fixed in bottom right corner
-with st.container(key="floating_fab_box"):
-    fab_label = "✖ Close Assistant" if st.session_state.chat_open else "💬 Ask AI Assistant"
-    if st.button(fab_label, key="fab_chat_toggle"):
-        st.session_state.chat_open = not st.session_state.chat_open
-        st.rerun()
-
-# Floating Chat Popup Card — ALL chat elements are strictly INSIDE this popup!
-if st.session_state.chat_open:
-    with st.container(key="floating_chat_popup"):
-        # Header row
-        p_c1, p_c2 = st.columns([5, 1])
-        with p_c1:
-            st.markdown("""
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span style="font-size:22px">🤖</span>
-              <div>
-                <div style="font-weight:800;font-size:14px;color:#0f172a;line-height:1.2;">AI Loan Assistant</div>
-                <div style="font-size:11px;color:#16a34a;font-weight:600;">● Live Profile Active</div>
-              </div>
-            </div>
-            """, unsafe_allow_html=True)
-        with p_c2:
-            if st.button("✖", key="popup_close_btn", help="Close"):
-                st.session_state.chat_open = False
-                st.rerun()
-
-        st.markdown('<div style="height:4px"></div>', unsafe_allow_html=True)
-
-        # Quick question chips
-        q1, q2, q3 = st.columns(3)
-        if q1.button("FOIR?", key="q_foir", use_container_width=True):
-            st.session_state.chat_history.append({"role": "user", "content": "What is FOIR?"})
-            res = get_context_chat_response("What is FOIR?", context_payload)
-            st.session_state.chat_history.append({"role": "assistant", "content": res})
-            st.rerun()
-        if q2.button("SBI Rules", key="q_sbi", use_container_width=True):
-            st.session_state.chat_history.append({"role": "user", "content": "What are SBI requirements?"})
-            res = get_context_chat_response("What are SBI requirements?", context_payload)
-            st.session_state.chat_history.append({"role": "assistant", "content": res})
-            st.rerun()
-        if q3.button("My Chances", key="q_chances", use_container_width=True):
-            st.session_state.chat_history.append({"role": "user", "content": "What are my chances?"})
-            res = get_context_chat_response("What are my chances?", context_payload)
-            st.session_state.chat_history.append({"role": "assistant", "content": res})
-            st.rerun()
-
-        # Messages container inside the popup
-        chat_box = st.container(height=280)
-        with chat_box:
-            for msg in st.session_state.chat_history:
-                with st.chat_message(msg["role"], avatar="🤖" if msg["role"]=="assistant" else "👤"):
-                    st.markdown(msg["content"])
-
-        # Input form inside the popup
-        with st.form("popup_chat_form", clear_on_submit=True):
-            f_col1, f_col2 = st.columns([5, 1])
-            user_msg = f_col1.text_input("Ask question", placeholder="Ask about FOIR, CIBIL, banks...", label_visibility="collapsed")
-            f_submit = f_col2.form_submit_button("➤")
-            if f_submit and user_msg:
-                st.session_state.chat_history.append({"role": "user", "content": user_msg})
-                res = get_context_chat_response(user_msg, context_payload)
-                st.session_state.chat_history.append({"role": "assistant", "content": res})
-                st.rerun()
-
-        # Bottom actions
-        b_c1, b_c2 = st.columns([1, 1])
-        if b_c1.button("🗑️ Clear History", key="clear_chat_btn", use_container_width=True):
-            st.session_state.chat_history = [{"role": "assistant", "content": "Chat history reset! How can I assist you with your loan application?"}]
-            st.rerun()
-        if b_c2.button("📄 Documents?", key="q_docs", use_container_width=True):
-            st.session_state.chat_history.append({"role": "user", "content": "What documents are required?"})
-            res = get_context_chat_response("What documents are required?", context_payload)
-            st.session_state.chat_history.append({"role": "assistant", "content": res})
-            st.rerun()
+render_chatbot(context_payload)
